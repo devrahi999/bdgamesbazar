@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 346 100% 46%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 346 100% 46%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  body {
+    background-color: white;
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Garena Theme - Light/* Card style - No border */
+.garena-card {
+  @apply bg-white shadow-sm rounded-lg p-6 border-0;
+}
+
+.garena-button {
+  @apply bg-gradient-to-r from-red-600 to-red-500 hover:from-red-700 hover:to-red-600 text-white font-bold px-6 py-3 rounded transition-all duration-200 shadow-md hover:shadow-lg;
+}
+
+.step-indicator {
+  @apply w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm;
+}
+
+.step-indicator-inactive {
+  @apply w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold text-sm;
+}
+
+/* Package Cards - Rectangular like Special Deals */
+.package-card {
+  @apply bg-white border-2 border-gray-200 rounded-lg p-3 transition-all duration-200 cursor-pointer;
+}
+
+.package-card-selected {
+  @apply border-red-600 bg-red-50 shadow-lg;
+}
+
+/* Diamond & Shell Icons */
+.diamond-icon {
+  color: #7dd3fc;
+}
+
+.shell-icon {
+  @apply text-yellow-500;
+  filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.4));
+}
+
+/* Hot Badge */
+.hot-badge {
+  @apply absolute top-0 right-0 bg-red-600 text-white font-bold px-2 py-0.5;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  border-bottom-left-radius: 6px;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Sticky Bottom Bar */
+.sticky-bottom-bar {
+  @apply fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 shadow-lg py-4 z-50;
+}
+
+/* Container - Normal centered width */
+.mobile-container {
+  @apply max-w-4xl mx-auto px-3 md:px-6;
+}
+
+/* Gradient Background */
+.bg-gradient-light {
+  background: linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%);
+}
+
+/* Image Protection - Prevent saving/downloading */
+img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: auto;
+}
+
+img::selection {
+  background: transparent;
+}
+
+img::-moz-selection {
+  background: transparent;
+}
